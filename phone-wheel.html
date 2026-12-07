@@ -1050,6 +1050,11 @@ $('feed').innerHTML = PRIZES.map((p,i) => `<div class="card"><span class="no">DR
     html += `<circle cx="${((R+6)*Math.cos(a)).toFixed(2)}" cy="${((R+6)*Math.sin(a)).toFixed(2)}" r="${k%5===0?2.6:1.4}" fill="${k%5===0?'#c6ff3d':'#5b4a7a'}"/>`;
   }
   svg.innerHTML = html;
+  svg.querySelectorAll('image').forEach((im, i) => im.addEventListener('error', () => {
+    const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    t.setAttribute('y', '-136'); t.setAttribute('text-anchor', 'middle'); t.setAttribute('font-size', '38');
+    t.textContent = emo(PRIZES[i]); im.replaceWith(t);
+  }));
 })();
 
 // sound
